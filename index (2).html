@@ -1,0 +1,12 @@
+# Criar entrega
+curl -X POST http://localhost:3000/api/nova-entrega \
+  -H "Content-Type: application/json" \
+  -d '{"cliente":"João","enderecoColeta":"Rua A","enderecoEntrega":"Rua B","valor":15,"veiculoPermitido":"moto"}'
+
+# Listar entregas para moto
+curl http://localhost:3000/api/entregas-disponiveis/moto
+
+# Aceitar entrega
+curl -X POST http://localhost:3000/api/aceitar-entrega \
+  -H "Content-Type: application/json" \
+  -d '{"entregaId":1,"entregadorId":2}'
